@@ -1,0 +1,391 @@
+/* 全体のリセットとベーススタイル */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  line-height: 1.6;
+  color: #333;
+  background-color: #f5f5f5;
+}
+
+/* コンテナ */
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* ヘッダー */
+header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+h1 {
+  color: #2c3e50;
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+}
+
+h2 {
+  color: #3498db;
+  font-size: 1.8rem;
+  margin-bottom: 15px;
+}
+
+/* 共通コンポーネント */
+.btn {
+  display: inline-block;
+  padding: 12px 24px;
+  background-color: #3498db;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.btn:hover {
+  background-color: #2980b9;
+}
+
+.btn-secondary {
+  background-color: #7f8c8d;
+}
+
+.btn-secondary:hover {
+  background-color: #6c7a7c;
+}
+
+.action-buttons {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.action-buttons .btn {
+  margin: 0 10px;
+}
+
+/* 画面管理 */
+.screen {
+  display: none;
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+
+.screen.active {
+  display: block;
+  opacity: 1;
+}
+
+/* ホーム画面 */
+#home-screen .description {
+  background-color: white;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  margin-bottom: 30px;
+}
+
+#home-screen ul {
+  margin-left: 20px;
+  margin-top: 10px;
+}
+
+/* 問題表示画面 */
+.timer {
+  text-align: right;
+  font-size: 1.2rem;
+  margin-bottom: 20px;
+  color: #e74c3c;
+  font-weight: bold;
+}
+
+.question-container {
+  background-color: white;
+  padding: 30px;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  min-height: 200px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.question-content {
+  font-size: 1.8rem;
+  margin-bottom: 20px;
+  min-height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.question-type {
+  font-size: 1rem;
+  color: #7f8c8d;
+  margin-top: 20px;
+}
+
+/* 入力画面 */
+.question-info {
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+#answer-instruction {
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+.answer-container {
+  margin-bottom: 20px;
+}
+
+#user-answer {
+  width: 100%;
+  height: 150px;
+  padding: 15px;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  font-size: 1.2rem;
+  resize: none;
+}
+
+/* 結果画面 */
+.result-container {
+  background-color: white;
+  padding: 30px;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.result-details {
+  margin: 20px 0;
+  font-size: 1.2rem;
+}
+
+.result-details p {
+  margin-bottom: 10px;
+}
+
+/* 統計情報のスタイル */
+.stats-container {
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  padding: 15px;
+  margin-bottom: 20px;
+  margin-top: 20px;
+  text-align: left;
+}
+
+.stats-container h3 {
+  color: #3498db;
+  font-size: 1.4rem;
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.stats-grid p {
+  margin: 5px 0;
+  padding: 5px 0;
+  border-bottom: 1px solid #eee;
+}
+
+/* スマホ表示では統計情報の幅を調整 */
+@media (max-width: 480px) {
+  .stats-container {
+    padding: 10px;
+  }
+}
+
+/* シンプルなグラフのスタイル */
+.graph-container {
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  padding: 15px;
+  margin: 20px 0;
+}
+
+.graph-container h3 {
+  color: #3498db;
+  font-size: 1.4rem;
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+.simple-graph {
+  display: flex;
+  flex-direction: column;
+  height: 200px;
+  margin-top: 20px;
+}
+
+.graph-labels {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 5px;
+  font-weight: bold;
+  color: #555;
+}
+
+.graph-bars {
+  display: flex;
+  height: 100%;
+  align-items: flex-end;
+  justify-content: space-around;
+}
+
+.graph-bar-container {
+  width: 60px;
+  height: 100%;
+  background-color: #f0f0f0;
+  border-radius: 4px;
+  position: relative;
+}
+
+.graph-bar {
+  width: 100%;
+  background-color: #3498db;
+  border-radius: 4px;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  transition: height 0.8s ease-out;
+}
+
+#words-bar {
+  background-color: #3498db;
+}
+
+#numbers-bar {
+  background-color: #e74c3c;
+}
+
+/* アニメーション関連のスタイル */
+.result-animation {
+  height: 50px;
+  margin: 15px 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* 正解アニメーション */
+.correct-animation {
+  animation: correctFade 1.5s ease-out;
+}
+
+@keyframes correctFade {
+  0% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* 不正解アニメーション */
+.incorrect-animation {
+  animation: incorrectShake 1s ease;
+}
+
+@keyframes incorrectShake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-5px); }
+  40%, 80% { transform: translateX(5px); }
+}
+
+/* 画面遷移のアニメーションを改善 */
+.screen {
+  display: none;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.screen.active {
+  display: block;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* スコア内訳のスタイル */
+#score-breakdown {
+  background-color: #f8f9fa;
+  border-radius: 5px;
+  padding: 10px 15px;
+  margin: 10px 0;
+  border-left: 4px solid #3498db;
+}
+
+#score-breakdown p {
+  margin-bottom: 5px;
+  color: #2c3e50;
+}
+
+#base-score {
+  font-weight: bold;
+  color: #2980b9;
+}
+
+#bonus-score {
+  font-weight: bold;
+  color: #e67e22;
+}
+
+/* 数字問題のスタイル */
+.number-question {
+  letter-spacing: 0.2em;
+  font-family: 'Courier New', monospace;
+  font-weight: bold;
+}
+
+/* 単語問題のスタイル */
+.word-question {
+  font-size: 1.6rem;
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 15px;
+  }
+
+  h1 {
+    font-size: 2rem;
+  }
+
+  h2 {
+    font-size: 1.5rem;
+  }
+
+  .question-content {
+    font-size: 1.5rem;
+  }
+}
